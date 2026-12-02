@@ -2,46 +2,119 @@
 title: "BST 260 Final Project Proposal"
 author: "Aiden Hai"
 format: html
+bibliography: refs.bib
 ---
 
 **To the BST260 Teaching Team, Fall 2026**
 
-I will study how permitless concealed carry spread across U.S. states from 2014 to 2024 and how firearm mortality changed in adopting states compared with states that continued to require permits.
+In 2014, four U.S. states let adults carry a concealed handgun in public without a permit. By the end of 2024, 29 states did. This change is called permitless carry. In the same years, many states that kept their permit rules added other gun restrictions. A first count of the RAND law records shows about eight restrictive law changes per state from 2014 to 2024 among states that kept permits. States that adopted permitless carry made about one each. My project asks whether firearm death rates in these two groups of states also changed differently.
 
-## Vignette 1. How did state concealed-carry permit rules change from 2014 to 2024?
+Earlier studies of looser concealed-carry laws disagree. A study of 1991 to 2015 found that states where officials must grant permits to qualified applicants (shall issue) had 8.6% higher firearm homicide rates than states where officials decide (may issue) [@Siegel2017]. A study of 1986 to 2015 found no significant association [@Hamill2019]. Neither estimated the effect of permitless carry itself. The first left it out because only four states had it, and called for follow-up of states that adopted it later [@Siegel2017]. My project does that follow-up for the 25 states that adopted it from 2015 through 2024. It measures all firearm deaths, not only homicides.
 
-I will use the dates when rules took effect and were replaced to determine which rule was in place in each state each year. I will identify which states removed the permit requirement and which states kept it but changed how they issued permits. Then I will compare when and where these changes happened. I will use `gunleg`, which contains policy records and references to state laws from the RAND State Firearm Law Database. The `finalproject` package includes a copy of the data.
+The project has two vignettes, and the second builds on the first.
+
+- **Vignette 1** uses the RAND State Firearm Law Database to describe how each state's gun laws changed.
+- **Vignette 2** uses CDC mortality data to compare how firearm death rates changed in the two groups of states.
+
+## Research question and design
+
+**Research question.** Did states that adopted permitless carry see a larger change in their firearm death rate than states that kept permits over the same years?
+
+**Key terms.** *Permitless carry* means no permit is needed to carry a concealed handgun. Before it, states issued permits under *may issue* (officials decide) or *shall issue* (officials must grant a permit to anyone who qualifies). *Adopting states* are the 25 states that adopted permitless carry from 2015 through 2024. *Permit states* are the 22 jurisdictions (21 states and the District of Columbia) that still required permits at the end of 2024. Four *early adopters* (Vermont, Alaska, Arizona, Wyoming) adopted before 2014 and are left out of the death-rate comparisons.
+
+**Unit and population.** One state in one year, for the 50 states and the District of Columbia. Law records cover 1979 to 2024. The CDC tables cover 2005 and 2014 to 2024.
+
+**Exposure and missing data.** A state's adoption date is the effective date of its first law that RAND classifies as "shall issue (permit not required)." A state-year counts as exposed from the year after adoption. The adoption year itself is only partly exposed, so it is left out of before-and-after comparisons. All carry records have complete dates. Three pre-2014 histories (Missouri, Virginia, Nebraska) have overlapping or missing records, which I will check against the law text.
+
+**Outcomes.** The main outcome is the age-adjusted firearm death rate per 100,000 residents (`cdcfiremort`), a continuous rate with no missing values. It combines suicides, homicides, and unintentional deaths. The second outcome is the age-adjusted homicide rate from any method (`cdcmurd`). CDC did not publish it for 28 state-years in six small states. I will report these gaps and not fill them in.
+
+**Confounders**, chosen before looking at death rates:
+
+1. **National trends,** such as the rise in firearm deaths in 2020 and 2021. I compare groups over the same calendar years.
+2. **Lasting state differences.** I compare each state with its own earlier rates.
+3. **Region,** by the four Census regions.
+4. **Other gun-law changes,** counted in Vignette 1.
+5. **Changes in permit states' own rules** after the 2022 *Bruen* decision (seven jurisdictions in RAND).
+
+The package data do not show changes in poverty, urbanization, gun ownership, or drug overdoses. I treat these as limitations.
+
+## Vignette 1. How did permitless carry spread, and what did the permit states do instead?
+
+This vignette uses `gunleg`, RAND's records of state gun laws with dates, citations, law text, and classifications. The `finalproject` package includes a copy.
 
 ```r
 data("gunleg", package = "finalproject")
 ```
 
-I will use the following methods to build and compare state policy histories.
+### Part 1. When did each state adopt permitless carry, and what rule did it have before?
 
-- **Record filtering (`filter()`).** Keep the laws about concealed carry. Include older laws so I can tell what rules each state had at the start of 2014.
-- **Date sorting (`arrange()`).** Put each state’s laws in order by when they took effect. This will show when the state first dropped the permit requirement and when it made later changes. If a date is unclear, I will check the law itself.
-- **Cross-tabulation.** Count how many states in each region switched from each type of permit rule. Mark cases where I cannot confirm the earlier rule.
-- **Annual adoption counts.** Count each state once, in the year it first dropped the permit requirement. Use these counts to see which years had the most changes.
-- **State timeline plot.** Give each state one row and color each year by the permit rule in place. Mark the year a state dropped the permit requirement if it did.
-- **Cumulative adoption curves.** For each year, show what percentage of states in each region had dropped the requirement by then. Percentages make it easier to compare regions with different numbers of states.
+I will turn each law's start and end dates into the rule in force in each state and year from 1979 to 2024. I will also record each law's conditions, such as age limits.
 
-## Vignette 2. How did firearm mortality change after adoption?
+**Key methods:**
 
-For each group of states that dropped the permit requirement in the same year, I will look at how firearm death rates changed before and after the law took effect. I will compare that change with what happened over the same years in states that still required permits throughout that period. I will check whether the two groups’ rates were already changing differently before the law took effect and discuss whether other policy changes might help explain the results. I will use `cdcfiremort`, which contains annual age-adjusted firearm death rates per 100,000 residents from CDC/NCHS. The `finalproject` package includes a copy of these data.
+- **Rule-in-force function (`make_date()`, `sapply()`).** Returns each state's rule for any year.
+- **Timeline plot and map (`ggplotly()`, `geom_polygon()`).** Shows each state's rule by year and adoption year by state.
+
+### Part 2. Did permit states change their other gun laws more than adopting states did?
+
+RAND labels each law change as permissive or restrictive. I will compare the counts from 2014 to 2024 between the two groups.
+
+**Key methods:**
+
+- **Chi-squared test and Poisson regression (`chisq.test()`, `glm()`).** Compare the mix and the rate of changes between groups.
+- **Event-time view.** Counts years from adoption (-1 is the year before) to see if adopting states changed other laws near adoption.
+
+### Part 3. Do the two groups of states look like two separate groups?
+
+A group average can hide a few very active states. I will describe each state by its law changes and check whether the groups separate.
+
+**Key methods:**
+
+- **Principal components (`pivot_wider()`, `dist()`, `prcomp()`).** Plots states by their law-change profiles.
+- **k-nearest neighbors with leave-one-out cross-validation (`knn()`).** Predicts each state's group from the other states.
+
+I will have Vignette 1 pass three things to Vignette 2: each state's adoption year and cohort (states that adopted in the same year), the permit states' own rule changes, and the count of other law changes.
+
+## Vignette 2. How did firearm death rates change after states adopted permitless carry?
+
+This vignette uses `cdcfiremort` and `cdcmurd`, annual age-adjusted death rates by state from the CDC's National Center for Health Statistics. The `finalproject` package includes both.
 
 ```r
 data("cdcfiremort", package = "finalproject")
+data("cdcmurd", package = "finalproject")
 ```
 
-I will use the following methods to compare mortality and assess uncertainty.
+### Part 1. Were adopting states already different before they adopted?
 
-- **Table join (`left_join()`).** Add each state’s adoption year to its mortality records. Check that there is one row for each state and year.
-- **Three-year comparison windows.** Compare three full years before the law took effect with three full years after. Skip the year it took effect and use the same calendar years for both groups.
-- **Group-mean line plots.** Plot the average death rate for each group in each year. Look at the years before the law took effect to see whether the groups were already moving in different directions.
-- **Group-by-period interaction (`lm()`).** For each adoption year, estimate how much more or less the death rate changed in states that dropped the requirement than in states that kept it. Report the difference in deaths per 100,000 people.
-- **95% confidence intervals.** Calculate one before-and-after change for each state. Use those changes to estimate how uncertain the difference between the two groups is.
-- **Two-year window check.** Repeat the comparison with the same states, using two years before and two years after. Check whether the estimated difference changes in size or direction.
-- **Comparison group check.** Repeat the analysis using only comparison states whose permit rules stayed the same during the years being compared. Check whether the estimated difference changes.
+If they were, a later difference says little about the law. I will compare the two groups' death rates in 2005 and 2014 and their change between these years.
+
+**Key methods:**
+
+- **Table join (`left_join()`).** Adds the Vignette 1 results to the death-rate tables.
+- **Baseline comparison (`geom_beeswarm()`, `lm()`).** Compares the groups before any adoption.
+
+### Part 2. After lining up adoption years, did death rates change more in adopting states?
+
+States adopted in different years (Kansas in 2015, Texas in 2021), so a yearly average mixes them. I will line up each cohort by its own adoption year and compare it with the permit states over the same calendar years, up to three years before and after. Twenty-three adopting states in seven cohorts have years on both sides.
+
+**Key methods:**
+
+- **Group-by-period interaction (`lm()`).** Estimates the extra change in adopting states, with 95% confidence intervals.
+- **Permutation test (Monte Carlo simulation).** Reassigns adoption at random to see how easily chance gives a difference this large.
+
+### Part 3. Does the answer hold up?
+
+I will repeat the estimate under other choices and look at homicide rates.
+
+**Key methods:**
+
+- **Sensitivity checks.** Drop 2020 and 2021, drop permit states changed by *Bruen*, and weight states by population.
+- **Placebo test.** Gives cohorts false adoption years three or four years early. A difference would point to something other than the law.
+- **Homicide comparison (`cdcmurd`).** If firearm death rates change but homicide rates do not, the change may come from suicides or unintentional deaths.
+
+## What the project will report
+
+Each vignette will document its data sources, give descriptive statistics, state its objectives, and report findings and limitations. The comparisons are observational and cohorts are small, and the results will describe associations between law changes and death rates, not show that a law caused a change.
 
 
 **AI Use Disclosure**
@@ -49,10 +122,20 @@ I will use the following methods to compare mortality and assess uncertainty.
 - AI tool: ChatGPT
 - How I Used AI
   - I first used ChatGPT to organize the datasets that appeared in the course lecture and assignments (as well as those listed in finalproject instruction), to brainstorm as many topics where two datasets could be combined. I then compared them based on criterias like correlation strength, analysis difficulty. I selected the “gunleg” and “cdcfiremort” datasets, and then asked it to help assess whether these data were sufficient and whether additional data was needed. After determining the topic and the exact research questions for the two vignettes myself, I asked the AI to remind of me which methods to apply. After listing the methods I planned to use, I asked it to check whether each method could address the research questions for each vignette.
-  
+  - To revise the proposal, I proposed the directions for expanding it and asked an AI assistant to add to them and to judge which direction would work best. This included checking that my design can be carried out with the package data and whether more data are needed. After I finished a draft, I asked it for suggestions to make the text shorter and clearer.
+  - To find motivating references, I asked an AI assistant for search keywords and for papers to read. After reading the papers, I asked it to check whether my understanding of each one was correct.
+
 <details>
 <summary>Prompts Used (Summary)</summary>
+
 - Which datasets covered in the course can be combined for analysis? How do the various combinations compare in terms of relevance, analytical complexity, and novelty?
 - I selected “gunleg” and “cdcfiremort.” Is the existing data sufficient to compare changes in mortality rates before and after the policy took effect? Do I need to supplement it with additional data?
 - For these two vignettes, what methods can be applied? Can each method I listed address the corresponding research question?
+- I want to revise and expand the proposal in this direction. Is the idea feasible? Consider how many methods from the course it covers, whether more data are needed, and whether the question is easy to understand.
+- Does this plan repeat the content of the course assignments?
+- I have finished the proposal draft. Please suggest how to make the text shorter and clearer.
+- Give me keywords for finding papers that motivate a study of permitless carry and firearm deaths, and find some papers, so that I can accelerate the literature search.
+- I read the Siegel paper and the Hamill paper. My understanding: Siegel says shall-issue states had higher firearm homicide, and they dropped the permitless carry states because only 4 states had it. Hamill says no significant association, and their data also stop in 2015. So I think neither paper really studied permitless carry. Is my understanding right?
 </details>
+
+## References
