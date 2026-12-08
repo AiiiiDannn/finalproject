@@ -117,7 +117,7 @@ I will repeat the estimate under other choices and look at homicide rates.
 Each vignette will document its data sources, give descriptive statistics, state its objectives, and report findings and limitations. The comparisons are observational and cohorts are small, and the results will describe associations between law changes and death rates, not show that a law caused a change.
 
 
-**AI Use Disclosure**
+## AI Use Disclosure
 
 - AI tool: ChatGPT
 - How I Used AI
