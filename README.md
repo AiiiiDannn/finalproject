@@ -1,12 +1,5 @@
-# finalproject
+# Permitless carry and gun deaths in US states
 
-Instructions and template for projects for 2026 HSPH BST260
+Since 2015, 25 US states have stopped asking people for a permit before they carry a hidden handgun in public. This is called permitless carry. I want to know a simple thing: after a state dropped the permit, did gun deaths in that state change? To find out, I compare these states with the 21 states and D.C. that still ask for a permit, from 2014 to 2024.
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
-
-Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
-
-Please see [project suggestion text](https://vjcitn.github.io/bst260project-template/articles/stubs.html) for
-some suggestions of how you might proceed with project work on selected datasets.  More content will be
-added to this page in the near future.
+The project has two parts. The first finds out when each state dropped the permit, and what the states that kept permits did with their other gun laws in those years. The second compares gun death rates before and after each state's change. You can read the full plan in my [proposal](https://aiiiidannn.github.io/finalproject/articles/proposal.html). The data come from the [RAND State Firearm Law Database](https://www.rand.org/pubs/tools/TLA243-2-v4.html) and the CDC's yearly [firearm](https://www.cdc.gov/nchs/state-stats/deaths/firearms.html) and [homicide](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html) death rates by state.
