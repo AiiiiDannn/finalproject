@@ -2,10 +2,11 @@ pandoc: '3.10'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  instructions: instructions.html
+  glossary: glossary.html
   proposal: proposal.html
-  stubs: stubs.html
-last_built: 2026-11-18T10:09Z
+  v1-permitless-carry: v1-permitless-carry.html
+  v2-death-rates: v2-death-rates.html
+last_built: 2026-12-18T03:59Z
 urls:
   reference: https://AiiiiDannn.github.io/finalproject/reference
   article: https://AiiiiDannn.github.io/finalproject/articles

@@ -86,6 +86,7 @@ dates, citations, law text, and classifications. The `finalproject`
 package includes a copy.
 
 ``` r
+
 data("gunleg", package = "finalproject")
 ```
 
@@ -142,6 +143,7 @@ death rates by state from the CDC’s National Center for Health
 Statistics. The `finalproject` package includes both.
 
 ``` r
+
 data("cdcfiremort", package = "finalproject")
 data("cdcmurd", package = "finalproject")
 ```
@@ -199,7 +201,7 @@ The comparisons are observational and cohorts are small, and the results
 will describe associations between law changes and death rates, not show
 that a law caused a change.
 
-**AI Use Disclosure**
+## AI Use Disclosure
 
 - AI tool: ChatGPT
 - How I Used AI

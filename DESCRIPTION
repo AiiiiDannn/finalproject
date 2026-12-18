@@ -1,7 +1,7 @@
 
 Package: finalproject
 Title: Public Health Data Analysis
-Version: 0.0.2
+Version: 0.0.3
 Authors@R:
     person(given = "Aiden",
            family = "Hai",
@@ -13,7 +13,9 @@ Description: This package contains statistical analyses of public
     It documents data sources, analytical methods, findings,
     and limitations to support reproducible research.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Imports: lubridate
+Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, dplyr,
+    tidyr, ggplot2, plotly, ggbeeswarm, maps, class
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8

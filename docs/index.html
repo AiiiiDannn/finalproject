@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">finalproject</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,9 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/proposal.html">BST 260 Final Project Proposal</a></li>
+    <li><a class="dropdown-item" href="articles/v1-permitless-carry.html">Vignette 1. How did permitless carry spread, and what did the permit states do instead?</a></li>
+    <li><a class="dropdown-item" href="articles/v2-death-rates.html">Vignette 2. How did firearm death rates change after states adopted permitless carry?</a></li>
+    <li><a class="dropdown-item" href="articles/glossary.html">Glossary</a></li>
   </ul>
 </li>
       </ul>
@@ -54,8 +57,22 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="permitless-carry-and-gun-deaths-in-us-states">Permitless carry and gun deaths in US states<a class="anchor" aria-label="anchor" href="#permitless-carry-and-gun-deaths-in-us-states"></a>
 </h1></div>
-<p>Since 2015, 25 US states have stopped asking people for a permit before they carry a hidden handgun in public. This is called permitless carry. I want to know a simple thing: after a state dropped the permit, did gun deaths in that state change? To find out, I compare these states with the 21 states and D.C. that still ask for a permit, from 2014 to 2024.</p>
-<p>The project has two parts. The first finds out when each state dropped the permit, and what the states that kept permits did with their other gun laws in those years. The second compares gun death rates before and after each state’s change. You can read the full plan in my <a href="https://aiiiidannn.github.io/finalproject/articles/proposal.html" class="external-link">proposal</a>. The data come from the <a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">RAND State Firearm Law Database</a> and the CDC’s yearly <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">firearm</a> and <a href="https://www.cdc.gov/nchs/state-stats/deaths/homicide.html" class="external-link">homicide</a> death rates by state.</p>
+<p>Since 2015, 25 states in the USA no longer require people to obtain a permit to carry a concealed handgun. This is known as permitless carry. I want to find out whether gun deaths changed in these states after they removed the permit, compared to the states that still require one. I do this by analyzing both groups of states between 2014 and 2024.</p>
+<p>There are two parts to my project. <a href="https://aiiiidannn.github.io/finalproject/articles/v1-permitless-carry.html" class="external-link">Vignette 1</a> identifies when each state removed the permit, and how the states that kept permits changed their other gun laws in the same years. <a href="https://aiiiidannn.github.io/finalproject/articles/v2-death-rates.html" class="external-link">Vignette 2</a> analyzes how gun death rates changed after each state removed the permit. You can also read my <a href="https://aiiiidannn.github.io/finalproject/articles/proposal.html" class="external-link">proposal</a>, and use the <a href="https://aiiiidannn.github.io/finalproject/articles/glossary.html" class="external-link">Glossary</a> for any terms you are unsure about.</p>
+<div class="section level2">
+<h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a>
+</h2>
+<p>After states removed the permit, their gun death rates rose slightly more than in the states that still require one. However, in the 15 states I could check, this was already happening before the permit was removed. Therefore I cannot conclude that removing permits affected gun deaths, but I also cannot rule it out.</p>
+<div class="float">
+<img src="reference/figures/death-rates-around-adoption.png" alt="Line graph of average gun death rates in adopting and permit states, from 3 years before to 3 years after adoption"><div class="figcaption">Line graph of average gun death rates in adopting and permit states, from 3 years before to 3 years after adoption</div>
+</div>
+<p><em>Average gun death rates before and after states removed the permit (0 is the year they removed it). The difference between the lines increases slightly, but it was already increasing before.</em></p>
+</div>
+<div class="section level2">
+<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+</h2>
+<p>Data were obtained from the <a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">RAND State Firearm Law Database</a> and the CDC’s yearly death rates by state for <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">firearms</a> and <a href="https://www.cdc.gov/nchs/state-stats/deaths/homicide.html" class="external-link">homicides</a>.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>

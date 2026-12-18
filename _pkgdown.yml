@@ -1,5 +1,11 @@
 url: https://AiiiiDannn.github.io/finalproject/
 template:
   bootstrap: 5
-
-
+articles:
+  - title: Project
+    navbar: ~
+    contents:
+      - proposal
+      - v1-permitless-carry
+      - v2-death-rates
+      - glossary
